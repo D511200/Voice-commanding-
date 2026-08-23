@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Listy — Voice Shopping Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="till">
+    <div class="till-slot" aria-hidden="true"></div>
+  </div>
+
+  <main class="receipt-wrap">
+    <div class="receipt" id="receipt">
+
+      <header class="receipt-head">
+        <div class="brand">LISTY</div>
+        <div class="tagline">voice-powered shopping, itemized</div>
+        <div class="meta-row">
+          <span id="dateStamp"></span>
+          <span id="itemCount">0 ITEMS</span>
+        </div>
+        <div class="perf perf-top" aria-hidden="true"></div>
+      </header>
+
+      <section class="control-strip">
+        <button id="micBtn" class="mic-btn" type="button" aria-label="Start voice command">
+          <span class="mic-dot"></span>
+          <span class="mic-icon">●</span>
+        </button>
+
+        <div class="control-right">
+          <div class="status-line" id="statusLine">Tap the scanner to speak, or type below.</div>
+          <form id="typeForm" class="type-form">
+            <input id="typeInput" type="text" placeholder='Try: "add 2 bottles of milk"' autocomplete="off" />
+            <button type="submit" class="go-btn" aria-label="Submit command">GO</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="lang-row">
+        <label for="langSelect">Voice language</label>
+        <select id="langSelect">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="es-ES">Español</option>
+          <option value="fr-FR">Français</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="pa-IN">ਪੰਜਾਬੀ</option>
+        </select>
+        <button id="catalogToggle" type="button" class="catalog-toggle-btn">BROWSE CATALOG ▾</button>
+      </div>
+
+      <section class="catalog-browser" id="catalogBrowser" hidden>
+        <div class="section-label">◈ FULL CATALOG — TAP TO ADD, OR SAY THE ITEM NAME</div>
+        <div class="catalog-tabs" id="catalogTabs"></div>
+        <div id="catalogList"></div>
+      </section>
+
+      <div class="transcript-box" id="transcriptBox" hidden>
+        <span class="transcript-label">HEARD:</span>
+        <span id="transcriptText"></span>
+      </div>
+
+      <div class="perf perf-mid" aria-hidden="true"></div>
+
+      <section class="suggestions" id="suggestions" hidden>
+        <div class="section-label">◈ SUGGESTED FOR YOU</div>
+        <div id="suggestionChips" class="chip-row"></div>
+      </section>
+
+      <section class="search-results" id="searchResults" hidden>
+        <div class="section-label">◈ SEARCH RESULTS</div>
+        <div id="searchResultsList"></div>
+      </section>
+
+      <div class="perf perf-mid2" aria-hidden="true"></div>
+
+      <section class="list-body" id="listBody">
+        <!-- category groups injected here -->
+      </section>
+
+      <div class="empty-state" id="emptyState">
+        <p>Your list is empty.</p>
+        <p class="empty-sub">Say "add milk" or "I need bananas" to start.</p>
+      </div>
+
+      <footer class="receipt-foot">
+        <div class="perf perf-bottom" aria-hidden="true"></div>
+        <div class="total-row">
+          <span>SUBTOTAL (est.)</span>
+          <span id="subtotal">₹0</span>
+        </div>
+        <div class="thanks">THANK YOU FOR SHOPPING WITH LISTY</div>
+        <div class="barcode" aria-hidden="true"></div>
+      </footer>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
